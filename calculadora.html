@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Calculadora FM">
+<link rel="manifest" href="manifest-calculadora.webmanifest">
 <meta name="theme-color" content="#241309">
 <link rel="apple-touch-icon" href="icon-admin-512.png">
 <link rel="icon" href="icon-admin-512.png">
@@ -541,5 +542,6 @@ try {
     .catch(function(){ /* reserva: valores embutidos */ });
 } catch (e) { /* reserva: valores embutidos */ }
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body>
 </html>
