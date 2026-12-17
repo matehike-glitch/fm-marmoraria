@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Painel do administrador — FM Marmoraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ecdd; --card:#fffaf0; --ink:#2b1a10; --muted:#6f5942;
+  --brown:#4a2c17; --deep:#241309; --gold:#a87f45; --gold2:#c9a15f;
+  --line:#d8c6a4; --ok:#1f7a4d; --erro:#a12c1e;
+  --shadow:0 14px 36px rgba(58,35,16,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1c1109; --card:#2c1d10; --ink:#f0e4cf; --muted:#c4ab87;
+    --brown:#e3cda6; --line:#4c3720; --ok:#4cc38a; --erro:#ff9d8a;
+    --shadow:0 14px 36px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.55;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 118px)}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+img{display:block;max-width:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.topo{background:var(--deep);color:#f3e7d0;padding:30px 0 26px}
+.topo-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topo img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.topo h1{font-size:clamp(1.8rem,6vw,2.5rem)}
+.topo h1 em{color:var(--gold2)}
+.topo p{margin:2px 0 0;color:#d8c3a0}
+.topo .acoes{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:11px 22px;border-radius:999px;cursor:pointer;text-decoration:none;
+  font:inherit;font-weight:500;letter-spacing:.03em;border:1px solid transparent;
+  transition:transform .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241309}
+.btn-ghost{border-color:var(--gold);color:var(--brown);background:transparent}
+.topo .btn-ghost{color:#f3e7d0;min-height:44px;padding:8px 18px}
+.btn-perigo{border-color:var(--erro);color:var(--erro);background:transparent}
+main{padding:30px 0 10px}
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:28px 24px;box-shadow:var(--shadow)}
+.cartao h2{font-size:1.9rem;margin-bottom:8px}
+.cartao p{color:var(--muted);margin:0 0 14px}
+.cartao ol{color:var(--muted);margin:0 0 18px;padding-left:22px}
+.cartao li{margin-bottom:6px}
+.cartao b{color:var(--ink);font-weight:500}
+label.rotulo{display:block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;margin:18px 0 8px}
+.campo{width:100%;font:inherit;min-height:54px;border-radius:14px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);padding:0 16px;outline:none}
+.campo:focus{border-color:var(--gold)}
+.chave-linha{display:flex;gap:10px}
+.chave-linha .campo{flex:1;min-width:0}
+.aviso{border:1px solid var(--gold);background:rgba(201,161,95,.13);border-radius:14px;
+  padding:14px 18px;color:var(--ink);font-size:.97rem;margin:18px 0 0}
+.status{border-radius:14px;padding:14px 18px;margin:0 0 20px;font-size:1rem;display:none}
+.status.mostra{display:block}
+.status.ok{border:1px solid var(--ok);color:var(--ok);background:rgba(31,122,77,.08)}
+.status.erro{border:1px solid var(--erro);color:var(--erro);background:rgba(161,44,30,.07)}
+.status.info{border:1px solid var(--gold);color:var(--ink);background:rgba(201,161,95,.12)}
+.busca{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:0 18px;margin-bottom:8px}
+.busca svg{width:18px;height:18px;color:var(--gold);flex:none}
+.busca input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;
+  min-height:50px;outline:none;min-width:0}
+h2.secao{font-size:clamp(1.7rem,5vw,2.2rem);margin:34px 0 4px}
+p.secao-sub{color:var(--muted);margin:0 0 18px}
+.lista{display:grid;gap:14px}
+.pedra{display:grid;grid-template-columns:104px 1fr;gap:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:14px;align-items:start}
+.pedra img{width:104px;height:104px;object-fit:cover;border-radius:12px;background:var(--bg)}
+.pedra h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.45rem;margin:2px 0 0;line-height:1.1}
+.pedra .sem-preco{color:var(--muted);font-size:.93rem;margin:4px 0 0}
+.preco-linha{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.preco-linha .rs{font-weight:500;color:var(--muted)}
+.preco-linha input{width:128px;font:inherit;font-size:1.12rem;font-weight:500;min-height:50px;
+  border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  padding:0 14px;outline:none}
+.preco-linha input:focus{border-color:var(--gold)}
+.preco-linha input.invalido{border-color:var(--erro)}
+.preco-linha .por{color:var(--muted)}
+.pedra .btn{margin-top:12px;min-height:46px;padding:9px 18px;font-size:.95rem}
+.pedra .foto-status{font-size:.9rem;color:var(--ok);margin:8px 0 0;min-height:1.2em}
+.vazio{color:var(--muted);text-align:center;padding:30px 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--deep);color:#f3e7d0;
+  border-top:1px solid var(--gold);
+  padding:14px 18px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px)}
+.barra-in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.barra .estado{flex:1;min-width:150px;font-size:.97rem;color:#d8c3a0}
+.barra .estado b{color:#fff;font-weight:500}
+.barra .btn{min-height:54px;padding:13px 30px;font-size:1.05rem}
+[hidden]{display:none!important}
+@media(max-width:480px){
+  .pedra{grid-template-columns:84px 1fr;gap:13px;padding:12px}
+  .pedra img{width:84px;height:84px}
+  .preco-linha input{width:112px}
+  .barra .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header class="topo"><div class="wrap topo-in">
+  <img src="assets/logo.jpg" alt="Logo FM Marmoraria">
+  <div>
+    <h1>Painel do <em>administrador</em></h1>
+    <p>FM Marmoraria · preços e fotos do catálogo</p>
+  </div>
+  <div class="acoes" id="topo-acoes" hidden>
+    <button type="button" class="btn btn-ghost" id="btn-recarregar">Recarregar</button>
+    <button type="button" class="btn btn-ghost" id="btn-apagar-chave">Apagar chave deste aparelho</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <!-- Primeira abertura: pede a chave de acesso do GitHub -->
+  <section class="cartao" id="tela-chave">
+    <h2>Entre com a sua chave de acesso</h2>
+    <p>Para alterar preços e fotos, o painel precisa da sua <b>chave de acesso do GitHub</b>
+       (o “token” da sua conta). Ela fica guardada <b>só neste aparelho</b> e nunca vai para o site dos clientes.</p>
+    <ol>
+      <li>No GitHub, abra <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> e toque em <b>Generate new token</b>.</li>
+      <li>Dê um nome (ex.: <b>Painel FM</b>) e escolha a validade que preferir.</li>
+      <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha só o repositório <b>fm-marmoraria</b>.</li>
+      <li>Em <b>Repository permissions</b>, ache <b>Contents</b> e mude para <b>Read and write</b>. Não precisa mexer em mais nada.</li>
+      <li>Toque em <b>Generate token</b>, copie a chave e cole aqui embaixo.</li>
+    </ol>
+    <label class="rotulo" for="campo-chave">Chave de acesso do GitHub</label>
+    <div class="chave-linha">
+      <input class="campo" id="campo-chave" type="password" autocomplete="off"
+             autocapitalize="none" autocorrect="off" spellcheck="false"
+             placeholder="Cole a chave aqui (começa com github_pat_)">
+      <button type="button" class="btn btn-ghost" id="btn-ver-chave" aria-pressed="false">Ver</button>
+    </div>
+    <p style="margin-top:20px">
+      <button type="button" class="btn btn-gold" id="btn-entrar">Entrar no painel</button>
+    </p>
+    <p class="aviso">Não compartilhe essa chave com ninguém: quem tiver a chave consegue alterar o catálogo.
+       Se trocar de celular, é só apagar a chave aqui e colar de novo no aparelho novo.</p>
+  </section>
+
+  <!-- Painel -->
+  <section id="tela-painel" hidden>
+    <label class="busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar pedra… ex.: preto, branco, taj" aria-label="Buscar pedra">
+    </label>
+
+    <h2 class="secao">Materiais com preço</h2>
+    <p class="secao-sub">Altere o valor do metro quadrado e toque em <b>Salvar alterações</b> na barra de baixo.
+       O catálogo dos clientes atualiza sozinho em poucos segundos.</p>
+    <div class="lista" id="lista-materiais"></div>
+
+    <h2 class="secao">Mostruário para pedidos</h2>
+    <p class="secao-sub">Estas pedras são sob consulta, então não têm preço — aqui você só troca a foto.</p>
+    <div class="lista" id="lista-mostruario"></div>
+    <p class="vazio" id="vazio" hidden>Nenhuma pedra encontrada com essa busca.</p>
+  </section>
+</main>
+
+<div class="barra" id="barra" hidden><div class="barra-in">
+  <p class="estado" id="barra-estado">Tudo salvo.</p>
+  <button type="button" class="btn btn-gold" id="btn-salvar">Salvar alterações</button>
+</div></div>
+
+<input type="file" id="campo-foto" accept="image/*" hidden>
+
+<script>
+/* Painel do administrador — FM Marmoraria
+   Lê e grava o dados.json (e as fotos em assets/pedras/) direto no
+   repositório do GitHub, usando a chave fine-grained do Mateus.
+   A chave fica só no localStorage deste aparelho; nada de chave no código. */
+var DONO = "matehike-glitch";
+var REPO = "fm-marmoraria";
+var RAMO = "main";
+var CHAVE_LOCAL = "fm-admin-chave-github";
+
+var chave = "";
+try { chave = localStorage.getItem(CHAVE_LOCAL) || ""; } catch (e) { chave = ""; }
+var dados = null;        /* conteúdo atual do dados.json */
+var dadosSha = null;     /* sha atual do dados.json no GitHub */
+var pendentes = 0;       /* alterações ainda não salvas */
+var salvando = false;
+var fotoAlvo = null;     /* { item, img, statusEl, btn } aguardando arquivo */
+
+function $(id){ return document.getElementById(id); }
+function esc(t){
+  return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function mostrarStatus(tipo, texto){
+  var s = $("status");
+  s.className = "status mostra " + tipo;
+  s.textContent = texto;
+  s.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function limparStatus(){ $("status").className = "status"; $("status").textContent = ""; }
+
+/* ---------- GitHub API ---------- */
+function urlConteudo(caminho){
+  return "https://api.github.com/repos/" + encodeURIComponent(DONO) + "/" +
+    encodeURIComponent(REPO) + "/contents/" +
+    caminho.split("/").map(encodeURIComponent).join("/");
+}
+function cabecalhos(){
+  return {
+    "Authorization": "Bearer " + chave,
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+}
+function erroAmigavel(status, contexto){
+  if (status === 401) return "A chave de acesso não foi aceita. Confira se colou a chave inteira, ou crie uma nova no GitHub e tente de novo.";
+  if (status === 403) return "O GitHub recusou o acesso. Confira se a chave é só do repositório fm-marmoraria e se a permissão Contents está em “Read and write”.";
+  if (status === 404) return contexto === "dados"
+    ? "Não achei o arquivo dados.json no repositório. Ele precisa ser enviado ao GitHub uma primeira vez, junto com este painel."
+    : "Não achei esse arquivo no repositório (ele pode ainda não existir).";
+  if (status === 409 || status === 422) return "O arquivo mudou no GitHub enquanto você editava. Toque em Recarregar e faça a alteração de novo.";
+  return "Algo deu errado ao falar com o GitHub (erro " + status + "). Confira a internet e tente de novo.";
+}
+function pegarArquivo(caminho){
+  return fetch(urlConteudo(caminho) + "?ref=" + encodeURIComponent(RAMO),
+    { headers: cabecalhos(), cache: "no-store" })
+    .then(function(r){
+      if (!r.ok) { var e = new Error("http"); e.status = r.status; throw e; }
+      return r.json();
+    });
+}
+function gravarArquivo(caminho, conteudoBase64, sha, mensagem){
+  var corpo = { message: mensagem, content: conteudoBase64, branch: RAMO };
+  if (sha) corpo.sha = sha;
+  return fetch(urlConteudo(caminho), {
+    method: "PUT",
+    headers: Object.assign({ "Content-Type": "application/json" }, cabecalhos()),
+    body: JSON.stringify(corpo)
+  }).then(function(r){
+    if (!r.ok) { var e = new Error("http"); e.status = r.status; throw e; }
+    return r.json();
+  });
+}
+/* base64 <-> texto com acentos */
+function textoParaBase64(texto){
+  var bytes = new TextEncoder().encode(texto), bin = "";
+  for (var i = 0; i < bytes.length; i += 0x8000)
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function base64ParaTexto(b64){
+  var bin = atob(String(b64).replace(/\s/g, ""));
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+/* ---------- tela ---------- */
+function atualizarBarra(){
+  $("barra-estado").innerHTML = pendentes > 0
+    ? "<b>" + pendentes + (pendentes === 1 ? " alteração pendente" : " alterações pendentes") +
+      "</b> — toque em Salvar para publicar."
+    : "Tudo salvo. O catálogo dos clientes já está atualizado.";
+  $("btn-salvar").disabled = salvando;
+}
+function marcarPendente(){
+  pendentes++;
+  atualizarBarra();
+}
+window.addEventListener("beforeunload", function(e){
+  if (pendentes > 0) { e.preventDefault(); e.returnValue = ""; }
+});
+
+function linhaPedra(item, comPreco){
+  var div = document.createElement("article");
+  div.className = "pedra";
+  div.dataset.busca = (item.nome + " " + item.id).toLowerCase();
+  var foto = item.foto || ("assets/pedras/" + item.id + ".jpg");
+  div.innerHTML =
+    '<img src="' + esc(foto) + '" alt="Foto atual de ' + esc(item.nome) + '" loading="lazy">' +
+    "<div><h3>" + esc(item.nome) + "</h3>" +
+    (comPreco
+      ? '<div class="preco-linha"><span class="rs">R$</span>' +
+        '<input type="text" inputmode="decimal" autocomplete="off" aria-label="Preço do metro quadrado de ' +
+        esc(item.nome) + '" value="' + esc(String(item.preco_m2).replace(".", ",")) + '">' +
+        '<span class="por">por m²</span></div>'
+      : '<p class="sem-preco">Sob consulta (sem preço no catálogo)</p>') +
+    '<button type="button" class="btn btn-ghost">Trocar foto</button>' +
+    '<p class="foto-status" aria-live="polite"></p></div>';
+
+  if (comPreco) {
+    var input = div.querySelector("input");
+    input.addEventListener("input", function(){
+      var valor = parseFloat(String(input.value).replace(/\./g, "").replace(",", "."));
+      var valido = isFinite(valor) && valor > 0;
+      input.classList.toggle("invalido", !valido);
+      if (valido && valor !== item.preco_m2) {
+        if (!input.dataset.contado) { input.dataset.contado = "1"; marcarPendente(); }
+        item.preco_m2 = valor;
+      }
+    });
+    input.addEventListener("blur", function(){
+      if (isFinite(item.preco_m2)) input.value = String(item.preco_m2).replace(".", ",");
+    });
+  }
+  var btnFoto = div.querySelector("button");
+  btnFoto.addEventListener("click", function(){
+    fotoAlvo = { item: item, img: div.querySelector("img"),
+                 statusEl: div.querySelector(".foto-status"), btn: btnFoto };
+    $("campo-foto").value = "";
+    $("campo-foto").click();
+  });
+  return div;
+}
+
+function montarListas(){
+  var lm = $("lista-materiais"), lo = $("lista-mostruario");
+  lm.innerHTML = ""; lo.innerHTML = "";
+  (dados.materiais || []).forEach(function(item){ lm.appendChild(linhaPedra(item, true)); });
+  (dados.mostruario || []).forEach(function(item){ lo.appendChild(linhaPedra(item, false)); });
+  filtrar();
+}
+function filtrar(){
+  var q = $("busca").value.trim().toLowerCase(), visiveis = 0;
+  document.querySelectorAll(".pedra").forEach(function(el){
+    var mostra = !q || el.dataset.busca.indexOf(q) > -1;
+    el.hidden = !mostra;
+    if (mostra) visiveis++;
+  });
+  $("vazio").hidden = visiveis > 0;
+}
+$("busca").addEventListener("input", filtrar);
+
+/* ---------- carregar e salvar o dados.json ---------- */
+function carregarDados(){
+  mostrarStatus("info", "Carregando preços e fotos do GitHub…");
+  return pegarArquivo("dados.json").then(function(arq){
+    dadosSha = arq.sha;
+    dados = JSON.parse(base64ParaTexto(arq.content));
+    if (!Array.isArray(dados.materiais)) dados.materiais = [];
+    if (!Array.isArray(dados.mostruario)) dados.mostruario = [];
+    pendentes = 0;
+    $("tela-chave").hidden = true;
+    $("tela-painel").hidden = false;
+    $("topo-acoes").hidden = false;
+    $("barra").hidden = false;
+    montarListas();
+    atualizarBarra();
+    limparStatus();
+  }).catch(function(e){
+    if (e && e.status) mostrarStatus("erro", erroAmigavel(e.status, "dados"));
+    else mostrarStatus("erro", "Não consegui falar com o GitHub. Confira a internet e tente de novo.");
+    throw e;
+  });
+}
+
+function salvar(){
+  if (!dados || salvando) return;
+  var invalido = document.querySelector(".preco-linha input.invalido");
+  if (invalido) {
+    mostrarStatus("erro", "Tem um preço vazio ou inválido na lista (marcado em vermelho). Corrija antes de salvar.");
+    invalido.scrollIntoView({ behavior: "smooth", block: "center" });
+    invalido.focus();
+    return;
+  }
+  salvando = true;
+  $("btn-salvar").textContent = "Salvando…";
+  atualizarBarra();
+  dados.atualizado_em = new Date().toISOString();
+  var texto = JSON.stringify(dados, null, 2) + "\n";
+  gravarArquivo("dados.json", textoParaBase64(texto), dadosSha,
+      "Atualizar preços e fotos pelo painel do administrador")
+    .then(function(resp){
+      if (resp && resp.content && resp.content.sha) dadosSha = resp.content.sha;
+      pendentes = 0;
+      document.querySelectorAll("[data-contado]").forEach(function(el){ delete el.dataset.contado; });
+      mostrarStatus("ok", "Alterações salvas! O catálogo dos clientes atualiza sozinho em poucos segundos.");
+    })
+    .catch(function(e){
+      mostrarStatus("erro", e && e.status ? erroAmigavel(e.status, "dados")
+        : "Não consegui salvar. Confira a internet e toque em Salvar de novo — nada foi perdido.");
+    })
+    .then(function(){
+      salvando = false;
+      $("btn-salvar").textContent = "Salvar alterações";
+      atualizarBarra();
+    });
+}
+$("btn-salvar").addEventListener("click", salvar);
+
+/* ---------- trocar foto ---------- */
+function reduzirFoto(arquivo){
+  /* redimensiona para no máximo ~1200px no lado maior e comprime em JPEG */
+  function desenhar(fonte, largura, altura){
+    var escala = Math.min(1, 1200 / Math.max(largura, altura));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(largura * escala));
+    canvas.height = Math.max(1, Math.round(altura * escala));
+    canvas.getContext("2d").drawImage(fonte, 0, 0, canvas.width, canvas.height);
+    return new Promise(function(resolve, reject){
+      canvas.toBlob(function(blob){
+        if (blob) resolve(blob); else reject(new Error("foto"));
+      }, "image/jpeg", 0.85);
+    });
+  }
+  if (window.createImageBitmap) {
+    return createImageBitmap(arquivo, { imageOrientation: "from-image" })
+      .then(function(bmp){ return desenhar(bmp, bmp.width, bmp.height); })
+      .catch(function(){ return reduzirViaImg(arquivo, desenhar); });
+  }
+  return reduzirViaImg(arquivo, desenhar);
+}
+function reduzirViaImg(arquivo, desenhar){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(arquivo), img = new Image();
+    img.onload = function(){
+      desenhar(img, img.naturalWidth, img.naturalHeight)
+        .then(resolve, reject)
+        .then(function(){ URL.revokeObjectURL(url); });
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("foto")); };
+    img.src = url;
+  });
+}
+function blobParaBase64(blob){
+  return new Promise(function(resolve, reject){
+    var leitor = new FileReader();
+    leitor.onload = function(){ resolve(String(leitor.result).split(",")[1] || ""); };
+    leitor.onerror = reject;
+    leitor.readAsDataURL(blob);
+  });
+}
+
+$("campo-foto").addEventListener("change", function(){
+  var arquivo = this.files && this.files[0];
+  if (!arquivo || !fotoAlvo) return;
+  var alvo = fotoAlvo; fotoAlvo = null;
+  var item = alvo.item;
+  if (!/^[a-z0-9-]+$/.test(item.id || "")) {
+    mostrarStatus("erro", "Não reconheci essa pedra na lista. Toque em Recarregar e tente de novo.");
+    return;
+  }
+  var caminho = "assets/pedras/" + item.id + ".jpg";
+  alvo.btn.disabled = true;
+  alvo.btn.textContent = "Enviando foto…";
+  alvo.statusEl.textContent = "";
+  reduzirFoto(arquivo)
+    .then(function(blob){
+      alvo.img.src = URL.createObjectURL(blob);
+      return blobParaBase64(blob);
+    })
+    .then(function(base64){
+      /* pega o sha da foto atual (se já existir) para poder substituí-la */
+      return pegarArquivo(caminho)
+        .then(function(atual){ return atual.sha; },
+              function(e){ if (e && e.status === 404) return null; throw e; })
+        .then(function(sha){
+          return gravarArquivo(caminho, base64, sha,
+            "Trocar foto de " + item.nome + " pelo painel do administrador");
+        });
+    })
+    .then(function(){
+      /* o ?v= novo faz o catálogo mostrar a foto nova sem esperar o cache */
+      item.foto = caminho + "?v=" + Date.now();
+      marcarPendente();
+      alvo.statusEl.textContent = "Foto enviada! Toque em Salvar alterações para publicar.";
+      mostrarStatus("ok", "Foto de " + item.nome + " enviada. Toque em Salvar alterações, na barra de baixo, para ela aparecer no catálogo.");
+    })
+    .catch(function(e){
+      alvo.statusEl.textContent = "";
+      mostrarStatus("erro", e && e.status ? erroAmigavel(e.status, "foto")
+        : "Não consegui enviar essa foto. Tente outra imagem ou confira a internet.");
+    })
+    .then(function(){
+      alvo.btn.disabled = false;
+      alvo.btn.textContent = "Trocar foto";
+    });
+});
+
+/* ---------- chave de acesso ---------- */
+$("btn-ver-chave").addEventListener("click", function(){
+  var campo = $("campo-chave");
+  var ver = campo.type === "password";
+  campo.type = ver ? "text" : "password";
+  this.textContent = ver ? "Esconder" : "Ver";
+  this.setAttribute("aria-pressed", ver);
+});
+$("btn-entrar").addEventListener("click", function(){
+  var valor = $("campo-chave").value.trim();
+  if (!valor) {
+    mostrarStatus("erro", "Cole a chave de acesso do GitHub para entrar.");
+    $("campo-chave").focus();
+    return;
+  }
+  chave = valor;
+  this.disabled = true;
+  this.textContent = "Conferindo a chave…";
+  var btn = this;
+  carregarDados()
+    .then(function(){
+      try { localStorage.setItem(CHAVE_LOCAL, chave); } catch (e) {}
+      $("campo-chave").value = "";
+    })
+    .catch(function(){ chave = ""; })
+    .then(function(){
+      btn.disabled = false;
+      btn.textContent = "Entrar no painel";
+    });
+});
+$("campo-chave").addEventListener("keydown", function(e){
+  if (e.key === "Enter") $("btn-entrar").click();
+});
+
+var confirmarApagar = false;
+$("btn-apagar-chave").addEventListener("click", function(){
+  if (!confirmarApagar) {
+    confirmarApagar = true;
+    this.textContent = "Toque de novo para apagar a chave";
+    var btn = this;
+    setTimeout(function(){
+      confirmarApagar = false;
+      btn.textContent = "Apagar chave deste aparelho";
+    }, 4000);
+    return;
+  }
+  confirmarApagar = false;
+  this.textContent = "Apagar chave deste aparelho";
+  try { localStorage.removeItem(CHAVE_LOCAL); } catch (e) {}
+  chave = ""; dados = null; dadosSha = null; pendentes = 0;
+  $("tela-painel").hidden = true;
+  $("topo-acoes").hidden = true;
+  $("barra").hidden = true;
+  $("tela-chave").hidden = false;
+  mostrarStatus("ok", "Chave apagada deste aparelho. Para voltar ao painel, cole a chave de novo.");
+});
+$("btn-recarregar").addEventListener("click", function(){
+  if (pendentes > 0 && !this.dataset.confirmar) {
+    this.dataset.confirmar = "1";
+    this.textContent = "Descartar e recarregar?";
+    var btn = this;
+    setTimeout(function(){
+      delete btn.dataset.confirmar;
+      btn.textContent = "Recarregar";
+    }, 4000);
+    return;
+  }
+  delete this.dataset.confirmar;
+  this.textContent = "Recarregar";
+  carregarDados().catch(function(){});
+});
+
+/* já tem chave guardada neste aparelho? entra direto */
+if (chave) {
+  carregarDados().catch(function(){
+    /* chave vencida ou sem permissão: volta para a tela da chave */
+    $("tela-chave").hidden = false;
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{
+  "atualizado_em": "2026-12-17T03:32:00-03:00",
+  "materiais": [
+    {
+      "id": "branco-prime",
+      "nome": "Branco Prime",
+      "preco_m2": 2200,
+      "foto": "assets/pedras/branco-prime.jpg"
+    },
+    {
+      "id": "branco-pitaya",
+      "nome": "Branco Pitaya",
+      "preco_m2": 2200,
+      "foto": "assets/pedras/branco-pitaya.jpg"
+    },
+    {
+      "id": "preto-via-lactea",
+      "nome": "Preto Via Láctea",
+      "preco_m2": 1200,
+      "foto": "assets/pedras/preto-via-lactea.jpg"
+    },
+    {
+      "id": "branco-ceara",
+      "nome": "Branco Ceará",
+      "preco_m2": 1200,
+      "foto": "assets/pedras/branco-ceara.jpg"
+    },
+    {
+      "id": "preto-indiano",
+      "nome": "Preto Indiano",
+      "preco_m2": 1200,
+      "foto": "assets/pedras/preto-indiano.jpg"
+    },
+    {
+      "id": "preto-sao-gabriel",
+      "nome": "Preto São Gabriel",
+      "preco_m2": 990,
+      "foto": "assets/pedras/preto-sao-gabriel.jpg"
+    },
+    {
+      "id": "branco-itauna",
+      "nome": "Branco Itaúna",
+      "preco_m2": 980,
+      "foto": "assets/pedras/branco-itauna.jpg"
+    },
+    {
+      "id": "verde-perola",
+      "nome": "Verde Pérola",
+      "preco_m2": 790,
+      "foto": "assets/pedras/verde-perola.jpg"
+    },
+    {
+      "id": "branco-dallas",
+      "nome": "Branco Dallas",
+      "preco_m2": 680,
+      "foto": "assets/pedras/branco-dallas.jpg"
+    },
+    {
+      "id": "amarelo-ornamental",
+      "nome": "Amarelo Ornamental",
+      "preco_m2": 680,
+      "foto": "assets/pedras/amarelo-ornamental.jpg"
+    },
+    {
+      "id": "cinza-corumba",
+      "nome": "Cinza Corumbá",
+      "preco_m2": 580,
+      "foto": "assets/pedras/cinza-corumba.jpg"
+    },
+    {
+      "id": "cinza-andorinha",
+      "nome": "Cinza Andorinha",
+      "preco_m2": 580,
+      "foto": "assets/pedras/cinza-andorinha.jpg"
+    },
+    {
+      "id": "ocre-itabira",
+      "nome": "Ocre Itabira",
+      "preco_m2": 580,
+      "foto": "assets/pedras/ocre-itabira.jpg"
+    }
+  ],
+  "mostruario": [
+    {
+      "id": "verde-ubatuba",
+      "nome": "Verde Ubatuba",
+      "foto": "assets/pedras/verde-ubatuba.jpg"
+    },
+    {
+      "id": "verde-labrador",
+      "nome": "Verde Labrador",
+      "foto": "assets/pedras/verde-labrador.jpg"
+    },
+    {
+      "id": "azul-bahia",
+      "nome": "Azul Bahia",
+      "foto": "assets/pedras/azul-bahia.jpg"
+    },
+    {
+      "id": "branco-polar",
+      "nome": "Branco Polar",
+      "foto": "assets/pedras/branco-polar.jpg"
+    },
+    {
+      "id": "santa-cecilia",
+      "nome": "Santa Cecília",
+      "foto": "assets/pedras/santa-cecilia.jpg"
+    },
+    {
+      "id": "amarelo-ouro-brasil",
+      "nome": "Amarelo Ouro Brasil",
+      "foto": "assets/pedras/amarelo-ouro-brasil.jpg"
+    },
+    {
+      "id": "vermelho-balmoral",
+      "nome": "Vermelho Balmoral",
+      "foto": "assets/pedras/vermelho-balmoral.jpg"
+    },
+    {
+      "id": "carrara",
+      "nome": "Carrara",
+      "foto": "assets/pedras/carrara.jpg"
+    },
+    {
+      "id": "calacatta",
+      "nome": "Calacatta",
+      "foto": "assets/pedras/calacatta.jpg"
+    },
+    {
+      "id": "crema-marfil",
+      "nome": "Crema Marfil",
+      "foto": "assets/pedras/crema-marfil.jpg"
+    },
+    {
+      "id": "branco-cachoeiro",
+      "nome": "Branco Cachoeiro",
+      "foto": "assets/pedras/branco-cachoeiro.jpg"
+    },
+    {
+      "id": "crystal-panda",
+      "nome": "Crystal Panda",
+      "foto": "assets/pedras/crystal-panda.jpg"
+    },
+    {
+      "id": "nero-michelangelo",
+      "nome": "Nero Michelangelo",
+      "foto": "assets/pedras/nero-michelangelo.jpg"
+    },
+    {
+      "id": "marrom-emperador",
+      "nome": "Marrom Emperador",
+      "foto": "assets/pedras/marrom-emperador.jpg"
+    },
+    {
+      "id": "verde-alpi",
+      "nome": "Verde Alpi",
+      "foto": "assets/pedras/verde-alpi.jpg"
+    },
+    {
+      "id": "taj-mahal",
+      "nome": "Taj Mahal",
+      "foto": "assets/pedras/taj-mahal.jpg"
+    },
+    {
+      "id": "mont-blanc",
+      "nome": "Mont Blanc",
+      "foto": "assets/pedras/mont-blanc.jpg"
+    },
+    {
+      "id": "fusion",
+      "nome": "Fusion",
+      "foto": "assets/pedras/fusion.jpg"
+    },
+    {
+      "id": "revolution",
+      "nome": "Revolution",
+      "foto": "assets/pedras/revolution.jpg"
+    },
+    {
+      "id": "cristallo",
+      "nome": "Cristallo",
+      "foto": "assets/pedras/cristallo.jpg"
+    },
+    {
+      "id": "cappadocia",
+      "nome": "Cappadocia",
+      "foto": "assets/pedras/cappadocia.jpg"
+    },
+    {
+      "id": "marrakech",
+      "nome": "Marrakech",
+      "foto": "assets/pedras/marrakech.jpg"
+    },
+    {
+      "id": "travertino-romano",
+      "nome": "Travertino Romano",
+      "foto": "assets/pedras/travertino-romano.jpg"
+    },
+    {
+      "id": "travertino-navona",
+      "nome": "Travertino Navona",
+      "foto": "assets/pedras/travertino-navona.jpg"
+    },
+    {
+      "id": "branco-estelar",
+      "nome": "Branco Estelar (Quartzo)",
+      "foto": "assets/pedras/branco-estelar.jpg"
+    }
+  ]
+}
