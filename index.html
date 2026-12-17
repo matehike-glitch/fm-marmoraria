@@ -828,7 +828,9 @@ function aplicarDados(dados){
   calc1(); calc2();
 }
 try {
-  fetch("dados.json", { cache: "no-store" })
+  /* cache-bust único a cada abertura: fura o cache do service worker
+     (cache-first) que guardava o dados.json antigo no celular */
+  fetch("dados.json?v=" + Date.now(), { cache: "no-store" })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(aplicarDados)
     .catch(function(){ /* reserva: valores embutidos */ });
