@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-17T03:32:00-03:00",
+  "atualizado_em": "2026-12-17T07:12:57.909Z",
   "materiais": [
     {
       "id": "branco-prime",
@@ -64,19 +64,19 @@
     {
       "id": "cinza-corumba",
       "nome": "Cinza Corumbá",
-      "preco_m2": 580,
+      "preco_m2": 590,
       "foto": "assets/pedras/cinza-corumba.jpg"
     },
     {
       "id": "cinza-andorinha",
       "nome": "Cinza Andorinha",
-      "preco_m2": 580,
+      "preco_m2": 590,
       "foto": "assets/pedras/cinza-andorinha.jpg"
     },
     {
       "id": "ocre-itabira",
       "nome": "Ocre Itabira",
-      "preco_m2": 580,
+      "preco_m2": 590,
       "foto": "assets/pedras/ocre-itabira.jpg"
     }
   ],
